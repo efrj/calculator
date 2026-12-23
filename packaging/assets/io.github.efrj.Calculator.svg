@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="55%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <linearGradient id="screenGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded Squircle Chassis -->
+  <rect x="64" y="64" width="896" height="896" rx="210" fill="url(#bgGrad)" stroke="#334155" stroke-width="16"/>
+
+  <!-- Display Screen -->
+  <rect x="148" y="148" width="728" height="236" rx="48" fill="url(#screenGrad)" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="8"/>
+
+  <!-- Graph Curve inside Display -->
+  <path d="M 190 318 Q 290 190, 390 278 T 590 218" fill="none" stroke="#38BDF8" stroke-width="16" stroke-linecap="round" opacity="0.85"/>
+  <!-- Result symbols "= 42" stylized geometric bars/digits -->
+  <circle cx="590" cy="218" r="14" fill="#38BDF8"/>
+  <rect x="680" y="236" width="136" height="24" rx="12" fill="#E2E8F0"/>
+  <rect x="680" y="284" width="136" height="24" rx="12" fill="#38BDF8"/>
+
+  <!-- Keypad 2x2 Matrix Icons (+, -, ×, =) -->
+  <!-- Top-Left: Plus (+) -->
+  <rect x="148" y="440" width="216" height="204" rx="44" fill="#1E293B" stroke="#475569" stroke-width="8"/>
+  <rect x="242" y="492" width="28" height="100" rx="14" fill="#F8FAFC"/>
+  <rect x="206" y="528" width="100" height="28" rx="14" fill="#F8FAFC"/>
+
+  <!-- Top-Mid: Minus (-) -->
+  <rect x="404" y="440" width="216" height="204" rx="44" fill="#1E293B" stroke="#475569" stroke-width="8"/>
+  <rect x="462" y="528" width="100" height="28" rx="14" fill="#F8FAFC"/>
+
+  <!-- Bottom-Left: Multiply (×) -->
+  <rect x="148" y="680" width="216" height="204" rx="44" fill="#1E293B" stroke="#475569" stroke-width="8"/>
+  <g transform="translate(256, 782) rotate(45)">
+    <rect x="-14" y="-52" width="28" height="104" rx="14" fill="#94A3B8"/>
+    <rect x="-52" y="-14" width="104" height="28" rx="14" fill="#94A3B8"/>
+  </g>
+
+  <!-- Bottom-Mid: Divide (÷) -->
+  <rect x="404" y="680" width="216" height="204" rx="44" fill="#1E293B" stroke="#475569" stroke-width="8"/>
+  <rect x="462" y="768" width="100" height="28" rx="14" fill="#94A3B8"/>
+  <circle cx="512" cy="734" r="16" fill="#38BDF8"/>
+  <circle cx="512" cy="830" r="16" fill="#38BDF8"/>
+
+  <!-- Right Tall Accent Equals Pillar (=) -->
+  <rect x="660" y="440" width="216" height="444" rx="48" fill="url(#accentGrad)"/>
+  <rect x="716" y="626" width="104" height="28" rx="14" fill="#FFFFFF"/>
+  <rect x="716" y="678" width="104" height="28" rx="14" fill="#FFFFFF"/>
+</svg>
