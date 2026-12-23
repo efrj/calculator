@@ -169,12 +169,12 @@ fn prog_parse(
 
 #[tauri::command]
 fn prog_toggle_bit(
-    raw_u64: String,
+    raw_value: String,
     bit_index: u32,
     word_size: WordSize,
     signed: bool,
 ) -> Result<ProgrammerView, String> {
-    toggle_programmer_bit(&raw_u64, bit_index, word_size, signed).map_err(|e| e.to_string())
+    toggle_programmer_bit(&raw_value, bit_index, word_size, signed).map_err(|e| e.to_string())
 }
 
 #[tauri::command]
@@ -191,11 +191,11 @@ fn prog_op(
 
 #[tauri::command]
 fn prog_reformat(
-    raw_u64: String,
+    raw_value: String,
     word_size: WordSize,
     signed: bool,
 ) -> Result<ProgrammerView, String> {
-    let val = raw_u64
+    let val = raw_value
         .trim()
         .parse::<u64>()
         .map_err(|_| "Inteiro u64 inválido".to_string())?;

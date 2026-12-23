@@ -142,7 +142,7 @@ fn group_from_right(s: &str, group: usize) -> String {
     let chars: Vec<char> = s.chars().collect();
     let mut out = String::with_capacity(s.len() + s.len() / group + 1);
     for (idx, &ch) in chars.iter().enumerate() {
-        if idx > 0 && (chars.len() - idx) % group == 0 {
+        if idx > 0 && (chars.len() - idx).is_multiple_of(group) {
             out.push(' ');
         }
         out.push(ch);

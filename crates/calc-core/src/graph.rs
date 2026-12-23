@@ -313,7 +313,7 @@ fn simpson_integral(
     if (b - a).abs() < 1e-15 {
         return Some(0.0);
     }
-    let n = if subintervals % 2 == 0 {
+    let n = if subintervals.is_multiple_of(2) {
         subintervals
     } else {
         subintervals + 1

@@ -84,14 +84,14 @@ impl RpnEngine {
                 if let Some(prev) = self.history.pop() {
                     self.stack = prev;
                 }
-                return Ok(self.view());
+                Ok(self.view())
             }
             "clear" => {
                 if !self.stack.is_empty() {
                     self.save_snapshot();
                     self.stack.clear();
                 }
-                return Ok(self.view());
+                Ok(self.view())
             }
             "dup" | "enter" => {
                 let x = *self
@@ -100,7 +100,7 @@ impl RpnEngine {
                     .ok_or(CalcError::StackUnderflow { needed: 1 })?;
                 self.save_snapshot();
                 self.stack.push(x);
-                return Ok(self.view());
+                Ok(self.view())
             }
             "drop" => {
                 if self.stack.is_empty() {
@@ -108,7 +108,7 @@ impl RpnEngine {
                 }
                 self.save_snapshot();
                 self.stack.pop();
-                return Ok(self.view());
+                Ok(self.view())
             }
             "swap" => {
                 if self.stack.len() < 2 {
@@ -117,7 +117,7 @@ impl RpnEngine {
                 self.save_snapshot();
                 let len = self.stack.len();
                 self.stack.swap(len - 1, len - 2);
-                return Ok(self.view());
+                Ok(self.view())
             }
             "roll_down" => {
                 if self.stack.len() >= 2 {
@@ -126,7 +126,7 @@ impl RpnEngine {
                         self.stack.insert(0, top);
                     }
                 }
-                return Ok(self.view());
+                Ok(self.view())
             }
             "roll_up" => {
                 if self.stack.len() >= 2 {
@@ -134,7 +134,7 @@ impl RpnEngine {
                     let bottom = self.stack.remove(0);
                     self.stack.push(bottom);
                 }
-                return Ok(self.view());
+                Ok(self.view())
             }
             "sum_all" => {
                 if self.stack.is_empty() {
@@ -147,7 +147,7 @@ impl RpnEngine {
                 }
                 self.stack.clear();
                 self.stack.push(Number::from_f64(sum)?);
-                return Ok(self.view());
+                Ok(self.view())
             }
             // Unary operations on X
             "neg" | "inv" | "sqrt" | "cbrt" | "sq" | "fact" | "ln" | "log10" | "log2" | "exp"
@@ -176,7 +176,7 @@ impl RpnEngine {
                 self.save_snapshot();
                 self.stack.pop();
                 self.stack.push(new_num);
-                return Ok(self.view());
+                Ok(self.view())
             }
             // Binary operations on Y and X
             "+" | "-" | "*" | "/" | "mod" | "pow" | "root" | "ncr" | "npr" | "pct" | "pct_chg" => {
@@ -214,7 +214,7 @@ impl RpnEngine {
                     self.stack.pop();
                 }
                 self.stack.push(new_num);
-                return Ok(self.view());
+                Ok(self.view())
             }
             _ => Err(CalcError::UnknownFunction(op.to_string())),
         }

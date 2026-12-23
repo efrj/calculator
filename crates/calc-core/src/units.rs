@@ -131,7 +131,7 @@ const AREA_UNITS: &[InternalUnit] = &[
     InternalUnit { id: "alq_sp", symbol: "alq", name_pt: "Alqueire Paulista", name_en: "Alqueire Paulista (BR)", factor_to_base: 24_200.0 },
     InternalUnit { id: "km2", symbol: "km²", name_pt: "Quilômetro quadrado", name_en: "Square kilometer", factor_to_base: 1e6 },
     InternalUnit { id: "ft2", symbol: "ft²", name_pt: "Pé quadrado", name_en: "Square foot", factor_to_base: 0.092_903_04 },
-    InternalUnit { id: "ac", symbol: "ac", name_pt: "Acre", name_en: "Acre", factor_to_base: 4046.856_422_4 },
+    InternalUnit { id: "ac", symbol: "ac", name_pt: "Acre", name_en: "Acre", factor_to_base: 4_046.856_422_4 },
 ];
 
 const VOLUME_UNITS: &[InternalUnit] = &[
@@ -151,7 +151,7 @@ const ENERGY_UNITS: &[InternalUnit] = &[
     InternalUnit { id: "wh", symbol: "Wh", name_pt: "Watt-hora", name_en: "Watt-hour", factor_to_base: 3600.0 },
     InternalUnit { id: "kwh", symbol: "kWh", name_pt: "Quilowatt-hora", name_en: "Kilowatt-hour", factor_to_base: 3_600_000.0 },
     InternalUnit { id: "ev", symbol: "eV", name_pt: "Elétron-volt", name_en: "Electronvolt", factor_to_base: 1.602_176_634e-19 },
-    InternalUnit { id: "btu", symbol: "BTU", name_pt: "BTU", name_en: "BTU", factor_to_base: 1055.055_852_62 },
+    InternalUnit { id: "btu", symbol: "BTU", name_pt: "BTU", name_en: "BTU", factor_to_base: 1_055.055_852_62 },
 ];
 
 const POWER_UNITS: &[InternalUnit] = &[
@@ -168,7 +168,7 @@ const PRESSURE_UNITS: &[InternalUnit] = &[
     InternalUnit { id: "kpa", symbol: "kPa", name_pt: "Quilopascal", name_en: "Kilopascal", factor_to_base: 1e3 },
     InternalUnit { id: "bar", symbol: "bar", name_pt: "Bar", name_en: "Bar", factor_to_base: 100_000.0 },
     InternalUnit { id: "atm", symbol: "atm", name_pt: "Atmosfera padrão", name_en: "Standard Atmosphere", factor_to_base: 101_325.0 },
-    InternalUnit { id: "psi", symbol: "psi", name_pt: "PSI (lbf/in²)", name_en: "PSI", factor_to_base: 6894.757_293_168 },
+    InternalUnit { id: "psi", symbol: "psi", name_pt: "PSI (lbf/in²)", name_en: "PSI", factor_to_base: 6_894.757_293_168 },
     InternalUnit { id: "mmhg", symbol: "mmHg", name_pt: "Milímetro de Mercúrio", name_en: "mmHg (Torr)", factor_to_base: 133.322_387_415 },
 ];
 
