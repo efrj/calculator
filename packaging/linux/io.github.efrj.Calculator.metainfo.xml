@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.efrj.Calculator</id>
+  <name>OmniCalc</name>
+  <summary>High-precision Scientific, RPN, 2D Graphing, 64-bit Programmer &amp; Financial Calculator</summary>
+  <summary xml:lang="pt_BR">Calculadora Científica, RPN, Gráfica 2D, Programador 64-bit e Financeira</summary>
+
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+
+  <developer id="io.github.efrj">
+    <name>Edivaldo Reis</name>
+  </developer>
+
+  <description>
+    <p>
+      OmniCalc is a fast, native cross-platform calculator built with Rust and Tauri designed to surpass standard desktop calculators across Windows, macOS, GNOME, and XFCE.
+    </p>
+    <ul>
+      <li>Exact 128-bit Decimal arithmetic eliminating IEEE-754 floating-point errors (0.1 + 0.2 = 0.3) plus automatic exact fraction synthesis.</li>
+      <li>Smart Scratchpad live multi-line calculation tape with variables, contextual percentages, and block subtotals.</li>
+      <li>Engineering RPN stack mode with unlimited depth and 32-level undo.</li>
+      <li>Interactive 2D Function Plotter with pan/zoom, numerical derivatives, definite Simpson integration, and automatic root/extrema detection.</li>
+      <li>True 64-bit Programmer mode with interactive clickable bit-matrix, 2's complement signed/unsigned word sizes, and endianness tools.</li>
+      <li>14-category Universal Unit Converter showing simultaneous equivalence across all units, plus Financial (Compound Interest, Price &amp; SAC Amortization) and Date calculators.</li>
+    </ul>
+  </description>
+
+  <launchable type="desktop-id">io.github.efrj.Calculator.desktop</launchable>
+  <url type="homepage">https://github.com/efrj/calculator</url>
+  <url type="bugtracker">https://github.com/efrj/calculator/issues</url>
+  <url type="vcs-browser">https://github.com/efrj/calculator</url>
+
+  <provides>
+    <binary>omnicalc</binary>
+  </provides>
+
+  <branding>
+    <color type="primary" scheme_preference="light">#38bdf8</color>
+    <color type="primary" scheme_preference="dark">#0f172a</color>
+  </branding>
+
+  <content_rating type="oars-1.1" />
+
+  <releases>
+    <release version="1.0.0" date="2026-12-22">
+      <description>
+        <p>Initial cross-platform release featuring Scientific, Smart Scratchpad, RPN, 2D Graphing, 64-bit Programmer, Unit Converter, and Financial/Date suites.</p>
+      </description>
+    </release>
+  </releases>
+</component>

@@ -1,0 +1,14 @@
+[Desktop Entry]
+Name=OmniCalc
+GenericName=Calculator
+GenericName[pt_BR]=Calculadora
+Comment=High-precision Scientific, RPN, Graphing, Programmer & Financial Calculator
+Comment[pt_BR]=Calculadora Científica, RPN, Gráfica, Programador e Financeira de Alta Precisão
+Exec=omnicalc
+Icon=io.github.efrj.Calculator
+Terminal=false
+Type=Application
+Categories=Utility;Calculator;Science;Math;Finance;
+Keywords=calculator;math;scientific;rpn;graph;programmer;hex;binary;finance;units;calculadora;
+StartupNotify=true
+StartupWMClass=omnicalc

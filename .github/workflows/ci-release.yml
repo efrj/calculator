@@ -1,0 +1,88 @@
+name: CI & Cross-Platform Release (Windows, macOS, Linux + Flatpak)
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-core:
+    name: Rust Unit Tests & Clippy (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - uses: Swatinem/rust-cache@v2
+      - name: Run calc-core unit tests
+        run: cargo test -p calc-core --verbose
+      - name: Clippy check on calc-core
+        run: cargo clippy -p calc-core --all-targets -- -D warnings
+
+  build-desktop:
+    name: Build Desktop Bundles (${{ matrix.platform }})
+    needs: test-core
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: windows-x86_64
+            os: windows-latest
+            args: ""
+          - platform: macos-universal
+            os: macos-latest
+            args: "--target universal-apple-darwin"
+          - platform: linux-x86_64
+            os: ubuntu-22.04
+            args: ""
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Linux system & Flatpak dependencies
+        if: matrix.os == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            libappindicator3-dev \
+            librsvg2-dev \
+            patchelf \
+            flatpak \
+            flatpak-builder
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.os == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Build Tauri bundles (Windows MSI/NSIS, macOS DMG/App, Linux DEB/RPM/AppImage)
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          args: ${{ matrix.args }}
+
+      - name: Build Linux Flatpak single-file bundle (.flatpak)
+        if: matrix.os == 'ubuntu-22.04'
+        run: |
+          flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+          flatpak install --user -y flathub org.gnome.Platform//47 org.gnome.Sdk//47
+          flatpak-builder --user --force-clean --repo=flatpak-repo flatpak-build-dir packaging/flatpak/io.github.efrj.Calculator.ci.yml
+          flatpak build-bundle flatpak-repo OmniCalc-linux-x86_64.flatpak io.github.efrj.Calculator
+
+      - name: Upload Flatpak artifact
+        if: matrix.os == 'ubuntu-22.04'
+        uses: actions/upload-artifact@v4
+        with:
+          name: OmniCalc-Flatpak-x86_64
+          path: OmniCalc-linux-x86_64.flatpak
